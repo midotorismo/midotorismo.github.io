@@ -49,14 +49,16 @@ form{display:grid;gap:12px;background:var(--soft);padding:18px;border-radius:10p
 <footer>Instagram : <a style="color:var(--blue)" href="https://instagram.com/mido_torismo" target="_blank" rel="noopener">@mido_torismo</a></footer>
 <script>
 const PHONE="212770429638";/* numéro WhatsApp, ex. 2126XXXXXXXX */
-const T=[["Vallée de l’Ourika","Ourika Valley","Villages berbères et cascades","Berber villages and waterfalls","Journée","Full day"],
-["Cascades d’Ouzoud","Ouzoud Falls","Grandes cascades et singes","Big waterfalls and monkeys","Journée","Full day"],
-["Désert d’Agafay","Agafay Desert","Coucher de soleil et dîner","Sunset and dinner","Demi-journée","Half day"],
-["Essaouira","Essaouira","Médina et bord de l’océan","Medina and ocean front","Journée","Full day"],
-["Aït Ben Haddou","Ait Ben Haddou","Ksar classé, par le col du Tichka","Listed ksar via the Tichka pass","Journée","Full day"]];
+const T=[["Vallée de l’Ourika","Ourika Valley","Villages berbères et cascades","Berber villages and waterfalls","Journée","Full day",20],
+["Cascades d’Ouzoud","Ouzoud Falls","Grandes cascades et singes","Big waterfalls and monkeys","Journée","Full day",25],
+["Désert d’Agafay","Agafay Desert","Balade à dos de chameau, quad et dîner","Camel ride, quad and dinner","Demi-journée","Half day",60],
+["Essaouira","Essaouira","Médina et bord de l’océan","Medina and ocean front","Journée","Full day",25],
+["Aït Ben Haddou","Ait Ben Haddou","Ksar classé, par le col du Tichka","Listed ksar via the Tichka pass","Journée","Full day",30],
+["Zagora","Zagora","Désert et vallée du Drâa","Desert and Draa valley","Circuit désert","Desert tour",80],
+["Merzouga","Merzouga","Les grandes dunes du Sahara","The great Sahara dunes","Circuit désert","Desert tour",90]];
 let en=false;const $=id=>document.getElementById(id);
 function draw(){const k=en?1:0,s=$("sel").selectedIndex;
-$("trips").innerHTML=T.map((t,i)=>`<div class="trip"><div><h3>${t[k]}</h3><p>${t[2+k]}</p><small>${t[4+k]}, ${en?"price on request":"prix sur demande"}</small></div><button class="alt" data-i="${i}">${en?"Choose":"Choisir"}</button></div>`).join("");
+$("trips").innerHTML=T.map((t,i)=>`<div class="trip"><div><h3>${t[k]}</h3><p>${t[2+k]}</p><small>${t[4+k]}, ${t[6]} €</small></div><button class="alt" data-i="${i}">${en?"Choose":"Choisir"}</button></div>`).join("");
 $("sel").innerHTML=T.map(t=>`<option>${t[k]}</option>`).join("");$("sel").selectedIndex=Math.max(s,0)}
 $("trips").onclick=e=>{const i=e.target.dataset.i;if(i!==undefined){$("sel").selectedIndex=+i;$("book").scrollIntoView()}};
 $("lang").onclick=()=>{en=!en;document.documentElement.lang=en?"en":"fr";document.querySelectorAll("[data-en]").forEach(e=>{e.dataset.fr??=e.textContent;e.textContent=en?e.dataset.en:e.dataset.fr});$("lang").textContent=en?"Français":"English";draw()};
