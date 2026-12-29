@@ -49,16 +49,16 @@ form{display:grid;gap:12px;background:var(--soft);padding:18px;border-radius:10p
 <footer>Instagram : <a style="color:var(--blue)" href="https://instagram.com/mido_torismo" target="_blank" rel="noopener">@mido_torismo</a></footer>
 <script>
 const PHONE="212770429638";/* numéro WhatsApp, ex. 2126XXXXXXXX */
-const T=[["Vallée de l’Ourika","Ourika Valley","Villages berbères et cascades","Berber villages and waterfalls","Journée","Full day",20],
-["Cascades d’Ouzoud","Ouzoud Falls","Grandes cascades et singes","Big waterfalls and monkeys","Journée","Full day",25],
-["Désert d’Agafay","Agafay Desert","Balade à dos de chameau, quad et dîner","Camel ride, quad and dinner","Demi-journée","Half day",60],
-["Essaouira","Essaouira","Médina et bord de l’océan","Medina and ocean front","Journée","Full day",25],
-["Aït Ben Haddou","Ait Ben Haddou","Ksar classé, par le col du Tichka","Listed ksar via the Tichka pass","Journée","Full day",30],
-["Zagora","Zagora","Désert et vallée du Drâa","Desert and Draa valley","Circuit désert","Desert tour",80],
-["Merzouga","Merzouga","Les grandes dunes du Sahara","The great Sahara dunes","Circuit désert","Desert tour",90]];
+const T=[["Vallée de l’Ourika","Ourika Valley","Quittez la ville pour la fraîcheur de l’Atlas. Longez la rivière, découvrez les villages berbères et grimpez vers les cascades, au cœur d’une vallée verdoyante.","Trade the city for the cool air of the Atlas. Follow the river, discover Berber villages and walk up to the waterfalls in a lush green valley.","Journée","Full day",20],
+["Cascades d’Ouzoud","Ouzoud Falls","Admirez l’une des plus belles cascades du Maroc, qui plonge d’environ 110 mètres. Entre oliviers, arcs-en-ciel et singes curieux, la nature fait le spectacle.","See one of Morocco’s most beautiful waterfalls, dropping about 110 metres. Olive trees, rainbows and curious monkeys make nature put on a show.","Journée","Full day",25],
+["Désert d’Agafay","Agafay Desert","Vivez le désert aux portes de Marrakech : balade à dos de chameau, sensations en quad, puis un dîner dans une ambiance inoubliable sous le ciel d’Agafay.","Feel the desert just outside Marrakech: a camel ride, a thrilling quad session, then a memorable dinner under the Agafay sky.","Demi-journée","Half day",60],
+["Essaouira","Essaouira","Respirez l’air de l’Atlantique. Flânez dans la médina classée à l’UNESCO, ses remparts, son port aux barques bleues et ses ruelles pleines d’artisans.","Breathe the Atlantic air. Stroll through the UNESCO-listed medina, its ramparts, the harbour with its blue boats and lanes full of craftspeople.","Journée","Full day",25],
+["Aït Ben Haddou","Ait Ben Haddou","Traversez l’Atlas par le col du Tichka jusqu’à ce ksar en terre classé à l’UNESCO, décor de nombreux films. Un voyage dans le temps.","Cross the Atlas over the Tichka pass to this UNESCO-listed earthen village, the backdrop of many films. A journey back in time.","Journée","Full day",30],
+["Zagora","Zagora","Suivez la vallée du Drâa et ses immenses palmeraies, entre kasbahs et villages en terre, jusqu’aux portes du désert. La route est déjà une aventure.","Follow the Draa valley and its vast palm groves, past kasbahs and earthen villages, to the gates of the desert. The road itself is an adventure.","Circuit désert","Desert tour",80],
+["Merzouga","Merzouga","Partez à la rencontre du grand Sahara et des dunes dorées de l’Erg Chebbi. Silence, immensité et couleurs changeantes : un souvenir pour toute la vie.","Meet the great Sahara and the golden dunes of Erg Chebbi. Silence, vast space and shifting colours: a memory for life.","Circuit désert","Desert tour",90]];
 let en=false;const $=id=>document.getElementById(id);
 function draw(){const k=en?1:0,s=$("sel").selectedIndex;
-$("trips").innerHTML=T.map((t,i)=>`<div class="trip"><div><h3>${t[k]}</h3><p>${t[2+k]}</p><small>${t[4+k]}, ${t[6]} €</small></div><button class="alt" data-i="${i}">${en?"Choose":"Choisir"}</button></div>`).join("");
+$("trips").innerHTML=T.map((t,i)=>`<div class="trip"><div><h3>${t[k]}</h3><p>${t[2+k]}</p><small>${t[4+k]}, ${t[6]} € ${en?"per person":"par personne"}</small></div><button class="alt" data-i="${i}">${en?"Choose":"Choisir"}</button></div>`).join("");
 $("sel").innerHTML=T.map(t=>`<option>${t[k]}</option>`).join("");$("sel").selectedIndex=Math.max(s,0)}
 $("trips").onclick=e=>{const i=e.target.dataset.i;if(i!==undefined){$("sel").selectedIndex=+i;$("book").scrollIntoView()}};
 $("lang").onclick=()=>{en=!en;document.documentElement.lang=en?"en":"fr";document.querySelectorAll("[data-en]").forEach(e=>{e.dataset.fr??=e.textContent;e.textContent=en?e.dataset.en:e.dataset.fr});$("lang").textContent=en?"Français":"English";draw()};
