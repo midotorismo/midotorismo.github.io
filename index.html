@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mido Torismo, excursions depuis Marrakech</title>
+<meta name="description" content="Excursions au départ de Marrakech : Ourika, Ouzoud, Agafay, Essaouira et Aït Ben Haddou. Réservation sur WhatsApp.">
+<meta name="claude:search" content="Site vitrine bilingue français et anglais d’excursions au départ de Marrakech. On choisit une sortie et on prépare une demande de réservation WhatsApp. Couleurs bleu Majorelle et ocre.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#1c2150;--blue:#2b3fae;--ocre:#b4502f;--soft:#eef0fb;--on:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#12142b;--ink:#eceefe;--blue:#96a5ff;--ocre:#f09a74;--soft:#1e2244;--on:#12142b;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#12142b;--ink:#eceefe;--blue:#96a5ff;--ocre:#f09a74;--soft:#1e2244;--on:#12142b;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Figtree,system-ui,sans-serif}
+main,header,footer{max-width:720px;margin:auto;padding:20px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15;margin:0 0 10px}h1{font-size:clamp(2rem,9vw,3.4rem)}h2{margin-top:44px}h3{margin:0;color:var(--blue)}
+.top{display:flex;justify-content:space-between;align-items:center;font-weight:600}
+button,.btn,input,select{font:inherit;border-radius:6px;padding:11px 16px;border:1px solid var(--blue)}
+button,.btn{background:var(--blue);color:var(--on);cursor:pointer;text-decoration:none;font-weight:600;display:inline-block}
+.alt{background:transparent;color:var(--blue)}
+.hills{height:120px;background:var(--ocre);clip-path:polygon(0 80%,18% 35%,30% 60%,52% 5%,70% 55%,82% 30%,100% 70%,100% 100%,0 100%);margin-top:24px}
+.trip{display:flex;gap:14px;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid var(--soft)}
+.trip p{margin:4px 0}.trip small{color:var(--ocre);font-weight:600}
+form{display:grid;gap:12px;background:var(--soft);padding:18px;border-radius:10px}input,select{background:var(--bg);color:var(--ink);width:100%}
+</style>
+</head>
+<body>
+<header>
+<div class="top"><span>Mido Torismo</span><button class="alt" id="lang">English</button></div>
+<h1 data-en="Leave Marrakech for a day" style="margin-top:36px">Sortez de Marrakech le temps d’une journée</h1>
+<p data-en="Mountains, waterfalls, desert and ocean. Pick your trip and message us on WhatsApp.">Montagnes, cascades, désert et océan. Choisissez votre sortie et écrivez-nous sur WhatsApp.</p>
+<a class="btn" href="#book" data-en="Book a trip">Réserver une excursion</a>
+<div class="hills" aria-hidden="true"></div>
+</header>
+<main>
+<h2 data-en="Our excursions">Nos excursions</h2>
+<div id="trips"></div>
+<h2 data-en="Book">Réserver</h2>
+<form id="book">
+<label><span data-en="Your name">Votre nom</span><input id="name" required></label>
+<label><span data-en="Excursion">Excursion</span><select id="sel"></select></label>
+<label><span data-en="Date">Date</span><input id="date" type="date" required></label>
+<label><span data-en="Number of people">Nombre de personnes</span><input id="nb" type="number" min="1" value="2" required></label>
+<button data-en="Send on WhatsApp">Envoyer sur WhatsApp</button>
+<div id="msg" role="status"></div>
+</form>
+</main>
+<footer>Instagram : <a style="color:var(--blue)" href="https://instagram.com/mido_torismo" target="_blank" rel="noopener">@mido_torismo</a></footer>
+<script>
+const PHONE="212770429638";/* numéro WhatsApp, ex. 2126XXXXXXXX */
+const T=[["Vallée de l’Ourika","Ourika Valley","Villages berbères et cascades","Berber villages and waterfalls","Journée","Full day"],
+["Cascades d’Ouzoud","Ouzoud Falls","Grandes cascades et singes","Big waterfalls and monkeys","Journée","Full day"],
+["Désert d’Agafay","Agafay Desert","Coucher de soleil et dîner","Sunset and dinner","Demi-journée","Half day"],
+["Essaouira","Essaouira","Médina et bord de l’océan","Medina and ocean front","Journée","Full day"],
+["Aït Ben Haddou","Ait Ben Haddou","Ksar classé, par le col du Tichka","Listed ksar via the Tichka pass","Journée","Full day"]];
+let en=false;const $=id=>document.getElementById(id);
+function draw(){const k=en?1:0,s=$("sel").selectedIndex;
+$("trips").innerHTML=T.map((t,i)=>`<div class="trip"><div><h3>${t[k]}</h3><p>${t[2+k]}</p><small>${t[4+k]}, ${en?"price on request":"prix sur demande"}</small></div><button class="alt" data-i="${i}">${en?"Choose":"Choisir"}</button></div>`).join("");
+$("sel").innerHTML=T.map(t=>`<option>${t[k]}</option>`).join("");$("sel").selectedIndex=Math.max(s,0)}
+$("trips").onclick=e=>{const i=e.target.dataset.i;if(i!==undefined){$("sel").selectedIndex=+i;$("book").scrollIntoView()}};
+$("lang").onclick=()=>{en=!en;document.documentElement.lang=en?"en":"fr";document.querySelectorAll("[data-en]").forEach(e=>{e.dataset.fr??=e.textContent;e.textContent=en?e.dataset.en:e.dataset.fr});$("lang").textContent=en?"Français":"English";draw()};
+$("book").onsubmit=e=>{e.preventDefault();
+if(!PHONE){$("msg").textContent=en?"WhatsApp number coming soon. Message us on Instagram.":"Numéro WhatsApp bientôt disponible. Écrivez-nous sur Instagram.";return}
+const m=`${en?"Booking":"Réservation"}: ${$("sel").value}, ${$("date").value}, ${$("nb").value} pers., ${$("name").value}`;
+window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(m)}`,"_blank","noopener")};
+draw();
+</script>
+</body>
+</html>
